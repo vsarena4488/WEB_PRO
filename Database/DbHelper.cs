@@ -14,13 +14,13 @@ public static class DbHelper
         return new SqlConnection(ConnectionString);
     }
 
-    public static int ExecuteNonQuery(string query, SqlParameter[] parameters = null)
+    public static int ExecuteNonQuery(string query, params SqlParameter[] parameters)
     {
         using (SqlConnection conn = GetConnection())
         {
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                if (parameters != null)
+                if (parameters != null && parameters.Length > 0)
                 {
                     cmd.Parameters.AddRange(parameters);
                 }
@@ -30,13 +30,13 @@ public static class DbHelper
         }
     }
 
-    public static object ExecuteScalar(string query, SqlParameter[] parameters = null)
+    public static object ExecuteScalar(string query, params SqlParameter[] parameters)
     {
         using (SqlConnection conn = GetConnection())
         {
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                if (parameters != null)
+                if (parameters != null && parameters.Length > 0)
                 {
                     cmd.Parameters.AddRange(parameters);
                 }
@@ -46,13 +46,13 @@ public static class DbHelper
         }
     }
 
-    public static DataTable ExecuteDataTable(string query, SqlParameter[] parameters = null)
+    public static DataTable ExecuteDataTable(string query, params SqlParameter[] parameters)
     {
         using (SqlConnection conn = GetConnection())
         {
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                if (parameters != null)
+                if (parameters != null && parameters.Length > 0)
                 {
                     cmd.Parameters.AddRange(parameters);
                 }

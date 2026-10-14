@@ -9,7 +9,7 @@
     <asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
         <!-- Welcome Banner -->
         <div class="welcome-banner">
-            <h1>Welcome back, Arjun!</h1>
+            <h1>Welcome back, <asp:Label ID="lblUserName" runat="server" Text="Traveler"></asp:Label>!</h1>
             <p>Find and book your dream tour with us.</p>
         </div>
 
@@ -18,35 +18,35 @@
             <!-- Card 1 -->
             <div class="stat-card">
                 <div class="stat-icon-wrap blue"><i class="fas fa-suitcase"></i></div>
-                <div class="stat-number">8</div>
+                <div class="stat-number"><asp:Label ID="lblTotalBookings" runat="server" Text="0"></asp:Label></div>
                 <div class="stat-label">Total Bookings</div>
                 <a href='<%= ResolveUrl("~/User/MyBookings.aspx") %>' class="stat-link">View all</a>
             </div>
             <!-- Card 2 -->
             <div class="stat-card">
                 <div class="stat-icon-wrap orange"><i class="fas fa-clock"></i></div>
-                <div class="stat-number">2</div>
+                <div class="stat-number"><asp:Label ID="lblPendingBookings" runat="server" Text="0"></asp:Label></div>
                 <div class="stat-label">Pending Bookings</div>
                 <a href='<%= ResolveUrl("~/User/MyBookings.aspx") %>' class="stat-link">View all</a>
             </div>
             <!-- Card 3 -->
             <div class="stat-card">
                 <div class="stat-icon-wrap green"><i class="fas fa-check-circle"></i></div>
-                <div class="stat-number">5</div>
+                <div class="stat-number"><asp:Label ID="lblConfirmedBookings" runat="server" Text="0"></asp:Label></div>
                 <div class="stat-label">Confirmed Bookings</div>
                 <a href='<%= ResolveUrl("~/User/MyBookings.aspx") %>' class="stat-link">View all</a>
             </div>
             <!-- Card 4 -->
             <div class="stat-card">
                 <div class="stat-icon-wrap purple"><i class="fas fa-calendar-check"></i></div>
-                <div class="stat-number">1</div>
+                <div class="stat-number"><asp:Label ID="lblCompletedBookings" runat="server" Text="0"></asp:Label></div>
                 <div class="stat-label">Completed Tours</div>
                 <a href='<%= ResolveUrl("~/User/MyBookings.aspx") %>' class="stat-link">View all</a>
             </div>
             <!-- Card 5 -->
             <div class="stat-card">
                 <div class="stat-icon-wrap red"><i class="fas fa-times-circle"></i></div>
-                <div class="stat-number">1</div>
+                <div class="stat-number"><asp:Label ID="lblCancelledBookings" runat="server" Text="0"></asp:Label></div>
                 <div class="stat-label">Cancelled Bookings</div>
                 <a href='<%= ResolveUrl("~/User/MyBookings.aspx") %>' class="stat-link">View all</a>
             </div>
@@ -70,33 +70,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td><strong>TB10025</strong></td>
-                            <td>Goa Beach Tour</td>
-                            <td>15 Jun 2025</td>
-                            <td><strong>18,000/-</strong></td>
-                            <td><span class="badge-status badge-confirmed">Confirmed</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>TB10024</strong></td>
-                            <td>Manali Adventure</td>
-                            <td>20 Jul 2025</td>
-                            <td><strong>22,500/-</strong></td>
-                            <td><span class="badge-status badge-pending">Pending</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>TB10023</strong></td>
-                            <td>Kerala Backwaters</td>
-                            <td>10 Aug 2025</td>
-                            <td><strong>16,000/-</strong></td>
-                            <td><span class="badge-status badge-confirmed">Confirmed</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>TB10022</strong></td>
-                            <td>Kashmir Paradise</td>
-                            <td>05 Sep 2025</td>
-                            <td><strong>25,000/-</strong></td>
-                            <td><span class="badge-status badge-upcoming">Upcoming</span></td>
+                        <asp:Repeater ID="rptRecentBookings" runat="server">
+                            <ItemTemplate>
+                                <tr>
+                                    <td><strong><%# Eval("BookingCode") %></strong></td>
+                                    <td><%# Eval("TourName") %></td>
+                                    <td><%# FormatDate(Eval("DepartureDate")) %></td>
+                                    <td><strong>₹<%# Convert.ToDecimal(Eval("TotalAmount")).ToString("N0") %>/-</strong></td>
+                                    <td><span class='badge-status <%# GetStatusClass(Eval("BookingStatus")) %>'><%# Eval("BookingStatus") %></span></td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                        <tr id="trNoBookings" runat="server" visible="false">
+                            <td colspan="5" style="text-align:center; padding: 24px; color: var(--text-muted);">
+                                No recent bookings found. <a href='<%= ResolveUrl("~/User/BrowseTours.aspx") %>' style="color:var(--primary-blue); font-weight:600;">Browse and book a tour today!</a>
+                            </td>
                         </tr>
                     </tbody>
                 </table>

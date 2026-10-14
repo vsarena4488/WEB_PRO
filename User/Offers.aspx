@@ -25,8 +25,8 @@
                 <span class="offer-info-valid">Valid till 30 Jun 2025</span>
                 <div class="offer-info-discount">20% OFF</div>
                 <div class="offer-info-actions">
-                    <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn-offer-outline">View Details</a>
-                    <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn-offer-primary">Book Now</a>
+                    <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=1") %>' class="btn-offer-outline">View Details</a>
+                    <a href='<%= ResolveUrl("~/User/Booking.aspx?tourId=1") %>' class="btn-offer-primary">Book Now</a>
                 </div>
             </div>
         </div>
@@ -37,13 +37,13 @@
                 <img src='<%= ResolveUrl("~/Assets/images/paris.jpg") %>' alt="Paris Special" />
             </div>
             <div class="offer-card-info">
-                <h3 class="offer-info-title">Paris Special</h3>
-                <p class="offer-info-desc">Get a flat 20% discount on all Goa beach tour packages.</p>
-                <span class="offer-info-valid">Valid till 30 Jun 2025</span>
-                <div class="offer-info-discount">20% OFF</div>
+                <h3 class="offer-info-title">Paris Romantic Special</h3>
+                <p class="offer-info-desc">Experience romantic Paris sightseeing and Eiffel Tower packages with 15% discount.</p>
+                <span class="offer-info-valid">Valid till 30 Jun 2026</span>
+                <div class="offer-info-discount">15% OFF</div>
                 <div class="offer-info-actions">
-                    <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn-offer-outline">View Details</a>
-                    <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn-offer-primary">Book Now</a>
+                    <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=5") %>' class="btn-offer-outline">View Details</a>
+                    <a href='<%= ResolveUrl("~/User/Booking.aspx?tourId=5") %>' class="btn-offer-primary">Book Now</a>
                 </div>
             </div>
         </div>
@@ -54,13 +54,13 @@
                 <img src='<%= ResolveUrl("~/Assets/images/taj-mahal.jpg") %>' alt="Taj Mahal Special" />
             </div>
             <div class="offer-card-info">
-                <h3 class="offer-info-title">Taj Mahal Special</h3>
-                <p class="offer-info-desc">Get a flat 20% discount on all Goa beach tour packages.</p>
-                <span class="offer-info-valid">Valid till 30 Jun 2025</span>
-                <div class="offer-info-discount">20% OFF</div>
+                <h3 class="offer-info-title">Taj Mahal Heritage Special</h3>
+                <p class="offer-info-desc">Explore the world wonder Taj Mahal and Mughal architecture with 10% cultural discount.</p>
+                <span class="offer-info-valid">Valid till 31 Jul 2026</span>
+                <div class="offer-info-discount">10% OFF</div>
                 <div class="offer-info-actions">
-                    <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn-offer-outline">View Details</a>
-                    <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn-offer-primary">Book Now</a>
+                    <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=4") %>' class="btn-offer-outline">View Details</a>
+                    <a href='<%= ResolveUrl("~/User/Booking.aspx?tourId=4") %>' class="btn-offer-primary">Book Now</a>
                 </div>
             </div>
         </div>
@@ -71,13 +71,13 @@
                 <img src='<%= ResolveUrl("~/Assets/images/himalayan.jpg") %>' alt="Himalayan Special" />
             </div>
             <div class="offer-card-info">
-                <h3 class="offer-info-title">Himalayan Special</h3>
-                <p class="offer-info-desc">Get a flat 20% discount on all Goa beach tour packages.</p>
-                <span class="offer-info-valid">Valid till 30 Jun 2025</span>
-                <div class="offer-info-discount">20% OFF</div>
+                <h3 class="offer-info-title">Himalayan Adventure Special</h3>
+                <p class="offer-info-desc">Enjoy thrilling snow adventures and mountain treks across Manali with 25% off.</p>
+                <span class="offer-info-valid">Valid till 15 Aug 2026</span>
+                <div class="offer-info-discount">25% OFF</div>
                 <div class="offer-info-actions">
-                    <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn-offer-outline">View Details</a>
-                    <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn-offer-primary">Book Now</a>
+                    <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=2") %>' class="btn-offer-outline">View Details</a>
+                    <a href='<%= ResolveUrl("~/User/Booking.aspx?tourId=2") %>' class="btn-offer-primary">Book Now</a>
                 </div>
             </div>
         </div>

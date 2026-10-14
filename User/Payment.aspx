@@ -11,15 +11,19 @@
     <div class="checkout-layout">
         <!-- Left: Payment Methods & Inputs -->
         <div>
+            <asp:Panel ID="pnlPaymentError" runat="server" Visible="false" CssClass="val-error" style="padding:14px 18px; margin-bottom:18px; border-radius:8px; background-color:#fee2e2; color:#b91c1c; font-weight:500;">
+                <asp:Label ID="lblPaymentError" runat="server"></asp:Label>
+            </asp:Panel>
+
             <div class="card" style="padding: 28px;">
                 <h3 style="font-size: 16px; font-weight: 700; color: var(--text-heading); margin-bottom: 14px;">Payment Options</h3>
 
                 <div class="payment-tabs">
-                    <button type="button" class="payment-tab-btn active js-payment-tab" data-target="card">
+                    <button type="button" class="payment-tab-btn active js-payment-tab" data-target="card" onclick="document.getElementById('<%= hfPaymentMethod.ClientID %>').value = 'Card';">
                         <svg class="icon-svg" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
                         <span>Credit / Debit Card</span>
                     </button>
-                    <button type="button" class="payment-tab-btn js-payment-tab" data-target="upi">
+                    <button type="button" class="payment-tab-btn js-payment-tab" data-target="upi" onclick="document.getElementById('<%= hfPaymentMethod.ClientID %>').value = 'UPI';">
                         <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                         <span>UPI / QR</span>
                     </button>
@@ -43,7 +47,7 @@
 
                     <div class="form-group">
                         <label class="form-label" for="<%= txtCardName.ClientID %>">Name on Card</label>
-                        <asp:TextBox ID="txtCardName" runat="server" CssClass="form-control" Text="vishal sarena" placeholder="e.g. John Doe"></asp:TextBox>
+                        <asp:TextBox ID="txtCardName" runat="server" CssClass="form-control" Text="Arjun Kothivar" placeholder="e.g. John Doe"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvCardName" runat="server" ControlToValidate="txtCardName" ErrorMessage="Cardholder name is required" CssClass="val-error" Display="Dynamic" ValidationGroup="vgPayment" />
                     </div>
 
@@ -73,7 +77,7 @@
                         </div>
                     </div>
 
-                    <asp:Button ID="btnPayNow" runat="server" Text="🔒 Pay ₹21,237" CssClass="btn btn-primary btn-block btn-lg" ValidationGroup="vgPayment" OnClick="btnPayNow_Click" />
+                    <asp:Button ID="btnPayNow" runat="server" Text="Pay ₹21,237" CssClass="btn btn-primary btn-block btn-lg" ValidationGroup="vgPayment" OnClick="btnPayNow_Click" />
 
                     <div class="secure-notice">
                         <svg class="icon-svg" style="width:14px; height:14px;" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
@@ -88,7 +92,7 @@
                         <svg class="icon-svg" style="width: 80px; height: 80px; color: #2563EB;" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                     </div>
                     <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Scan using GPay, PhonePe, Paytm or any UPI App</p>
-                    <asp:Button ID="btnUpiPay" runat="server" Text="Confirm UPI Payment" CssClass="btn btn-primary btn-block btn-lg" OnClick="btnPayNow_Click" />
+                    <asp:Button ID="btnUpiPay" runat="server" Text="Confirm UPI Payment" CssClass="btn btn-primary btn-block btn-lg" OnClick="btnUpiPay_Click" />
                 </div>
             </div>
         </div>
@@ -97,17 +101,21 @@
         <div>
             <div class="order-summary-card">
                 <div class="summary-tour-info">
-                    <img src='<%= ResolveUrl("~/Assets/images/goa.jpg") %>' alt="Goa Beach Adventure" class="summary-thumb" />
+                    <asp:Image ID="imgTourThumb" runat="server" ImageUrl="~/Assets/images/goa.jpg" AlternateText="Tour Image" CssClass="summary-thumb" />
                     <div>
-                        <h3 style="font-size: 16px; font-weight: 700; color: var(--text-heading); margin-bottom: 4px;">Goa Beach Adventure</h3>
+                        <h3 style="font-size: 16px; font-weight: 700; color: var(--text-heading); margin-bottom: 4px;">
+                            <asp:Label ID="lblTourName" runat="server" Text="Goa Beach Adventure"></asp:Label>
+                        </h3>
                         <div style="margin-bottom: 6px;">
-                            <span class="badge badge-upcoming" style="font-size: 11px;">Booking ID: TB10025</span>
+                            <span class="badge badge-upcoming" style="font-size: 11px;">
+                                <asp:Label ID="lblBookingCode" runat="server" Text="Booking ID: TB10025"></asp:Label>
+                            </span>
                         </div>
                         <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 2px;">
-                            &bull; <strong>Date:</strong> 15 Jun '26 &ndash; 17 Jun '26
+                            &bull; <strong>Date:</strong> <asp:Label ID="lblTourDates" runat="server" Text="15 Nov '26 &ndash; 17 Nov '26"></asp:Label>
                         </div>
                         <div style="font-size: 12px; color: var(--text-muted);">
-                            &bull; <strong>Guests:</strong> 2 Adults
+                            &bull; <strong>Guests:</strong> <asp:Label ID="lblGuests" runat="server" Text="2 Adults"></asp:Label>
                         </div>
                     </div>
                 </div>
@@ -115,27 +123,39 @@
                 <!-- Contact Details -->
                 <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-light);">
                     <div style="font-weight: 600; font-size: 14px; color: var(--text-heading); margin-bottom: 8px;">Contact Details</div>
-                    <div style="font-size: 13px; color: var(--text-heading); font-weight: 500;">vishal sarena</div>
-                    <div style="font-size: 13px; color: var(--text-muted);">vsarena753@rku.ac.in</div>
-                    <div style="font-size: 13px; color: var(--text-muted);">+91 98765 43210</div>
+                    <div style="font-size: 13px; color: var(--text-heading); font-weight: 500;">
+                        <asp:Label ID="lblContactName" runat="server" Text="Arjun Kothivar"></asp:Label>
+                    </div>
+                    <div style="font-size: 13px; color: var(--text-muted);">
+                        <asp:Label ID="lblContactEmail" runat="server" Text="arjun@example.com"></asp:Label>
+                    </div>
+                    <div style="font-size: 13px; color: var(--text-muted);">
+                        <asp:Label ID="lblContactPhone" runat="server" Text="+91 9328206703"></asp:Label>
+                    </div>
                 </div>
 
                 <!-- Price Details Breakdown -->
                 <div>
                     <div style="font-weight: 600; font-size: 14px; color: var(--text-heading); margin-bottom: 12px;">Price Details</div>
                     <div class="price-breakdown-row">
-                        <span>Base Price (2 Adults)</span>
-                        <span class="font-semibold text-dark">17,998/-</span>
+                        <span>Base Fare</span>
+                        <span class="font-semibold text-dark"><asp:Label ID="lblBasePrice" runat="server" Text="17,998/-"></asp:Label></span>
                     </div>
                     <div class="price-breakdown-row">
                         <span>Taxes &amp; Fees (18% GST)</span>
-                        <span class="font-semibold text-dark">3,239/-</span>
+                        <span class="font-semibold text-dark"><asp:Label ID="lblGst" runat="server" Text="3,239/-"></asp:Label></span>
                     </div>
                     <div class="price-total-row">
                         <span>Total Payable</span>
-                        <span class="text-primary font-bold">21,237/-</span>
+                        <span class="text-primary font-bold"><asp:Label ID="lblTotalPayable" runat="server" Text="21,237/-"></asp:Label></span>
                     </div>
                 </div>
+
+                <asp:HiddenField ID="hfBookingId" runat="server" Value="1" />
+                <asp:HiddenField ID="hfAmount" runat="server" Value="21237.00" />
+                <asp:HiddenField ID="hfPaymentMethod" runat="server" Value="Card" />
+                <asp:HiddenField ID="hfScheduleId" runat="server" Value="1" />
+                <asp:HiddenField ID="hfSeatsCount" runat="server" Value="2" />
             </div>
         </div>
     </div>

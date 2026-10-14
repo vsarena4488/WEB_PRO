@@ -13,60 +13,51 @@
     </div>
 
     <div class="tours-grid-3">
-        <!-- Wishlist Tour 1: Kashmir Paradise -->
-        <div class="tour-card tour-card-interactive" id="wish1">
-            <button type="button" class="wishlist-btn-overlay js-wishlist-toggle" aria-label="Remove from Wishlist">
-                <svg class="icon-svg-fill" viewBox="0 0 24 24" fill="#EF4444"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </button>
+        <!-- Wishlist Tour 1: Manali Tour -->
+        <div class="tour-card" id="wish1">
             <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/kashmir.jpg") %>' alt="Kashmir Paradise" />
+                <button type="button" class="wishlist-remove-btn" title="Remove from Wishlist" onclick="document.getElementById('wish1').style.display='none';">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                <img src='<%= ResolveUrl("~/Assets/images/manali.jpg") %>' alt="Manali Tour" />
             </div>
-            <h3 class="tour-card-title">Kashmir Paradise</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
-                <span>Kashmir, India</span> &bull; <span>5 Days / 4 Nights</span>
-            </div>
-            <div class="tour-card-price">16,999/-</div>
-            <div class="tour-card-actions">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('wish1').style.display='none';">Remove</button>
-                <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn btn-primary btn-sm">Book Now</a>
+            <h3 class="tour-card-title">Manali Tour</h3>
+            <p class="tour-card-duration">4 Days | 3 Nights</p>
+            <div class="tour-card-bottom">
+                <span class="tour-card-price">12,999 /-</span>
+                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=2") %>' class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
 
-        <!-- Wishlist Tour 2: Andaman Escape -->
-        <div class="tour-card tour-card-interactive" id="wish2">
-            <button type="button" class="wishlist-btn-overlay js-wishlist-toggle" aria-label="Remove from Wishlist">
-                <svg class="icon-svg-fill" viewBox="0 0 24 24" fill="#EF4444"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </button>
+        <!-- Wishlist Tour 2: Goa Beach Tour -->
+        <div class="tour-card" id="wish2">
             <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/andaman.jpg") %>' alt="Andaman Escape" />
+                <button type="button" class="wishlist-remove-btn" title="Remove from Wishlist" onclick="document.getElementById('wish2').style.display='none';">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                <img src='<%= ResolveUrl("~/Assets/images/goa.jpg") %>' alt="Goa Beach Tour" />
             </div>
-            <h3 class="tour-card-title">Andaman Escape</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
-                <span>Andaman, India</span> &bull; <span>4 Days / 3 Nights</span>
-            </div>
-            <div class="tour-card-price">19,999/-</div>
-            <div class="tour-card-actions">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('wish2').style.display='none';">Remove</button>
-                <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn btn-primary btn-sm">Book Now</a>
+            <h3 class="tour-card-title">Goa Beach Tour</h3>
+            <p class="tour-card-duration">3 Days | 2 Nights</p>
+            <div class="tour-card-bottom">
+                <span class="tour-card-price">8,999 /-</span>
+                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=1") %>' class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
 
-        <!-- Wishlist Tour 3: Rajasthan Heritage -->
-        <div class="tour-card tour-card-interactive" id="wish3">
-            <button type="button" class="wishlist-btn-overlay js-wishlist-toggle" aria-label="Remove from Wishlist">
-                <svg class="icon-svg-fill" viewBox="0 0 24 24" fill="#EF4444"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </button>
+        <!-- Wishlist Tour 3: Rajasthan Tour -->
+        <div class="tour-card" id="wish3">
             <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/rajasthan.jpg") %>' alt="Rajasthan Heritage" />
+                <button type="button" class="wishlist-remove-btn" title="Remove from Wishlist" onclick="document.getElementById('wish3').style.display='none';">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                <img src='<%= ResolveUrl("~/Assets/images/rajasthan.jpg") %>' alt="Rajasthan Tour" />
             </div>
-            <h3 class="tour-card-title">Rajasthan Heritage</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
-                <span>Rajasthan, India</span> &bull; <span>4 Days / 3 Nights</span>
-            </div>
-            <div class="tour-card-price">11,999/-</div>
-            <div class="tour-card-actions">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('wish3').style.display='none';">Remove</button>
-                <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn btn-primary btn-sm">Book Now</a>
+            <h3 class="tour-card-title">Rajasthan Tour</h3>
+            <p class="tour-card-duration">6 Days | 5 Nights</p>
+            <div class="tour-card-bottom">
+                <span class="tour-card-price">18,999 /-</span>
+                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=4") %>' class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
     </div>

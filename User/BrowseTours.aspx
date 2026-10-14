@@ -72,122 +72,80 @@
     <!-- 6 Tours Grid -->
     <div class="tours-grid-3">
         <!-- Tour 1: Goa Beach Tour -->
-        <div class="tour-card tour-card-interactive">
-            <button type="button" class="wishlist-btn-overlay js-wishlist-toggle" aria-label="Save to Wishlist">
-                <svg class="icon-svg-fill" viewBox="0 0 24 24" fill="#EF4444"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </button>
+        <div class="tour-card">
             <div class="tour-card-image-box">
                 <img src='<%= ResolveUrl("~/Assets/images/goa.jpg") %>' alt="Goa Beach Tour" />
             </div>
             <h3 class="tour-card-title">Goa Beach Tour</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
-                <span>Goa, India</span> &bull; <span>3 Days / 2 Nights</span>
-            </div>
-            <div class="tour-card-price">8,999/-</div>
-            <div class="tour-seats-info">Available Seats: 15</div>
-            <div class="tour-card-actions">
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn btn-outline btn-sm">View Details</a>
-                <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn btn-primary btn-sm">Book Now</a>
+            <p class="tour-card-duration">3 Days | 2 Nights</p>
+            <div class="tour-card-bottom">
+                <span class="tour-card-price">8,999 /-</span>
+                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=1") %>' class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
 
-        <!-- Tour 2: Paris City Tour -->
-        <div class="tour-card tour-card-interactive">
-            <button type="button" class="wishlist-btn-overlay js-wishlist-toggle" aria-label="Save to Wishlist">
-                <svg class="icon-svg-fill" viewBox="0 0 24 24" fill="#EF4444"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </button>
+        <!-- Tour 2: Manali Tour -->
+        <div class="tour-card">
             <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/paris.jpg") %>' alt="Paris City Tour" />
+                <img src='<%= ResolveUrl("~/Assets/images/manali.jpg") %>' alt="Manali Tour" />
             </div>
-            <h3 class="tour-card-title">Paris City Tour</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
-                <span>Paris, France</span> &bull; <span>4 Days / 3 Nights</span>
-            </div>
-            <div class="tour-card-price">12,999/-</div>
-            <div class="tour-seats-info">Available Seats: 10</div>
-            <div class="tour-card-actions">
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn btn-outline btn-sm">View Details</a>
-                <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn btn-primary btn-sm">Book Now</a>
+            <h3 class="tour-card-title">Manali Tour</h3>
+            <p class="tour-card-duration">4 Days | 3 Nights</p>
+            <div class="tour-card-bottom">
+                <span class="tour-card-price">12,999 /-</span>
+                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=2") %>' class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
 
-        <!-- Tour 3: Kerala Backwaters -->
-        <div class="tour-card tour-card-interactive">
-            <button type="button" class="wishlist-btn-overlay js-wishlist-toggle" aria-label="Save to Wishlist">
-                <svg class="icon-svg-fill" viewBox="0 0 24 24" fill="#EF4444"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </button>
+        <!-- Tour 3: Kerala Tour -->
+        <div class="tour-card">
             <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/kerala-card.jpg") %>' alt="Kerala Backwaters" />
+                <img src='<%= ResolveUrl("~/Assets/images/kerala.jpg") %>' alt="Kerala Tour" />
             </div>
-            <h3 class="tour-card-title">Kerala Backwaters</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
-                <span>Kerala, India</span> &bull; <span>4 Days / 3 Nights</span>
-            </div>
-            <div class="tour-card-price">13,499/-</div>
-            <div class="tour-seats-info">Available Seats: 12</div>
-            <div class="tour-card-actions">
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn btn-outline btn-sm">View Details</a>
-                <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn btn-primary btn-sm">Book Now</a>
+            <h3 class="tour-card-title">Kerala Tour</h3>
+            <p class="tour-card-duration">4 Days | 3 Nights</p>
+            <div class="tour-card-bottom">
+                <span class="tour-card-price">13,999 /-</span>
+                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=3") %>' class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
 
-        <!-- Tour 4: Taj Mahal -->
-        <div class="tour-card tour-card-interactive">
-            <button type="button" class="wishlist-btn-overlay js-wishlist-toggle" aria-label="Save to Wishlist">
-                <svg class="icon-svg-fill" viewBox="0 0 24 24" fill="#EF4444"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </button>
+        <!-- Tour 4: Himalayan Tour -->
+        <div class="tour-card">
             <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/taj-mahal.jpg") %>' alt="Taj Mahal" />
+                <img src='<%= ResolveUrl("~/Assets/images/himalayan.jpg") %>' alt="Himalayan Tour" />
             </div>
-            <h3 class="tour-card-title">Taj Mahal</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
-                <span>Agra, India</span> &bull; <span>5 Days / 4 Nights</span>
-            </div>
-            <div class="tour-card-price">14,999/-</div>
-            <div class="tour-seats-info">Available Seats: 8</div>
-            <div class="tour-card-actions">
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn btn-outline btn-sm">View Details</a>
-                <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn btn-primary btn-sm">Book Now</a>
+            <h3 class="tour-card-title">Himalayan Tour</h3>
+            <p class="tour-card-duration">5 Days | 4 Nights</p>
+            <div class="tour-card-bottom">
+                <span class="tour-card-price">15,999 /-</span>
+                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=2") %>' class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
 
-        <!-- Tour 5: Swiss Alps Explorer -->
-        <div class="tour-card tour-card-interactive">
-            <button type="button" class="wishlist-btn-overlay js-wishlist-toggle" aria-label="Save to Wishlist">
-                <svg class="icon-svg-fill" viewBox="0 0 24 24" fill="#EF4444"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </button>
+        <!-- Tour 5: Rajasthan Tour -->
+        <div class="tour-card">
             <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/swiss-alps.jpg") %>' alt="Swiss Alps Explorer" />
+                <img src='<%= ResolveUrl("~/Assets/images/rajasthan.jpg") %>' alt="Rajasthan Tour" />
             </div>
-            <h3 class="tour-card-title">Swiss Alps Explorer</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
-                <span>Geneva, Switzerland</span> &bull; <span>6 Days / 5 Nights</span>
-            </div>
-            <div class="tour-card-price">45,999/-</div>
-            <div class="tour-seats-info">Available Seats: 5</div>
-            <div class="tour-card-actions">
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn btn-outline btn-sm">View Details</a>
-                <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn btn-primary btn-sm">Book Now</a>
+            <h3 class="tour-card-title">Rajasthan Tour</h3>
+            <p class="tour-card-duration">6 Days | 5 Nights</p>
+            <div class="tour-card-bottom">
+                <span class="tour-card-price">18,999 /-</span>
+                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=4") %>' class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
 
-        <!-- Tour 6: Bali Island Escape -->
-        <div class="tour-card tour-card-interactive">
-            <button type="button" class="wishlist-btn-overlay js-wishlist-toggle" aria-label="Save to Wishlist">
-                <svg class="icon-svg-fill" viewBox="0 0 24 24" fill="#EF4444"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </button>
+        <!-- Tour 6: Paris Romantic Tour -->
+        <div class="tour-card">
             <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/bali.jpg") %>' alt="Bali Island Escape" />
+                <img src='<%= ResolveUrl("~/Assets/images/paris.jpg") %>' alt="Paris Romantic Tour" />
             </div>
-            <h3 class="tour-card-title">Bali Island Escape</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
-                <span>Bali, Indonesia</span> &bull; <span>7 Days / 6 Nights</span>
-            </div>
-            <div class="tour-card-price">22,999/-</div>
-            <div class="tour-seats-info">Available Seats: 20</div>
-            <div class="tour-card-actions">
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx") %>' class="btn btn-outline btn-sm">View Details</a>
-                <a href='<%= ResolveUrl("~/User/Booking.aspx") %>' class="btn btn-primary btn-sm">Book Now</a>
+            <h3 class="tour-card-title">Paris Romantic Tour</h3>
+            <p class="tour-card-duration">7 Days | 6 Nights</p>
+            <div class="tour-card-bottom">
+                <span class="tour-card-price">85,000 /-</span>
+                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=5") %>' class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
     </div>

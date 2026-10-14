@@ -34,11 +34,11 @@
     <!-- Profile Header Card -->
     <div class="profile-summary-card">
         <div class="profile-avatar-wrap">
-            <div class="profile-avatar-badge">AK</div>
+            <div class="profile-avatar-badge"><asp:Literal ID="litAvatarInitials" runat="server">AK</asp:Literal></div>
             <div class="profile-avatar-dot"></div>
         </div>
         <div class="profile-summary-info">
-            <h2 class="profile-summary-name">Arjun Kothivar</h2>
+            <h2 class="profile-summary-name"><asp:Literal ID="litSummaryName" runat="server">Arjun Kothivar</asp:Literal></h2>
             <span class="profile-summary-role">Traveler Account</span>
         </div>
     </div>
@@ -49,7 +49,11 @@
     </div>
 
     <asp:Panel ID="pnlProfileSuccess" runat="server" Visible="false" style="padding: 12px 18px; margin-bottom: 20px; background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; border-radius: 8px; font-size: 14px; font-weight: 500;">
-        <i class="fas fa-check-circle" style="margin-right: 8px;"></i> Changes saved successfully!
+        <i class="fas fa-check-circle" style="margin-right: 8px;"></i> <asp:Literal ID="litSuccessMsg" runat="server">Changes saved successfully!</asp:Literal>
+    </asp:Panel>
+
+    <asp:Panel ID="pnlProfileError" runat="server" Visible="false" style="padding: 12px 18px; margin-bottom: 20px; background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; border-radius: 8px; font-size: 14px; font-weight: 500;">
+        <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i> <asp:Literal ID="litErrorMsg" runat="server"></asp:Literal>
     </asp:Panel>
 
     <!-- Section 1: Update Profile Details -->

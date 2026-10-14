@@ -67,13 +67,13 @@
                 <div class="form-row">
                     <div class="form-col form-group">
                         <label class="form-label">Adults <span class="required">*</span></label>
-                        <asp:TextBox ID="txtAdults" runat="server" CssClass="form-control" Text="2"></asp:TextBox>
+                        <asp:TextBox ID="txtAdults" runat="server" CssClass="form-control" Text="2" AutoPostBack="true" OnTextChanged="Guests_TextChanged"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvAdults" runat="server" ControlToValidate="txtAdults" ErrorMessage="Number of adults is required" CssClass="val-error" Display="Dynamic" />
                         <asp:RangeValidator ID="rvAdults" runat="server" ControlToValidate="txtAdults" MinimumValue="1" MaximumValue="20" Type="Integer" ErrorMessage="Adults must be 1 to 20" CssClass="val-error" Display="Dynamic" />
                     </div>
                     <div class="form-col form-group">
-                        <label class="form-label">Childes</label>
-                        <asp:TextBox ID="txtChildren" runat="server" CssClass="form-control" Text="0"></asp:TextBox>
+                        <label class="form-label">Children</label>
+                        <asp:TextBox ID="txtChildren" runat="server" CssClass="form-control" Text="0" AutoPostBack="true" OnTextChanged="Guests_TextChanged"></asp:TextBox>
                         <asp:RangeValidator ID="rvChildren" runat="server" ControlToValidate="txtChildren" MinimumValue="0" MaximumValue="10" Type="Integer" ErrorMessage="Children must be 0 to 10" CssClass="val-error" Display="Dynamic" />
                     </div>
                 </div>
@@ -101,14 +101,16 @@
         <div>
             <div class="order-summary-card">
                 <div class="summary-tour-info">
-                    <img src='<%= ResolveUrl("~/Assets/images/goa.jpg") %>' alt="Goa Beach Adventure" class="summary-thumb" />
+                    <asp:Image ID="imgTourThumb" runat="server" ImageUrl="~/Assets/images/goa.jpg" AlternateText="Tour Image" CssClass="summary-thumb" />
                     <div>
-                        <h3 style="font-size: 16px; font-weight: 700; color: var(--text-heading); margin-bottom: 4px;">Goa Beach Adventure</h3>
+                        <h3 style="font-size: 16px; font-weight: 700; color: var(--text-heading); margin-bottom: 4px;">
+                            <asp:Label ID="lblTourTitle" runat="server" Text="Goa Beach Adventure"></asp:Label>
+                        </h3>
                         <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 2px;">
-                            <strong>Date:</strong> 15 Jun '26 &ndash; 17 Jun '26
+                            <strong>Date:</strong> <asp:Label ID="lblTourDates" runat="server" Text="15 Nov '26 &ndash; 17 Nov '26"></asp:Label>
                         </div>
                         <div style="font-size: 12px; color: var(--text-muted);">
-                            <strong>Guests:</strong> 2 Adults
+                            <strong>Guests:</strong> <asp:Label ID="lblTourGuests" runat="server" Text="2 Adults, 0 Children"></asp:Label>
                         </div>
                     </div>
                 </div>
@@ -117,20 +119,25 @@
                 <div style="margin-bottom: 16px;">
                     <div style="font-weight: 600; font-size: 14px; color: var(--text-heading); margin-bottom: 12px;">Price Details</div>
                     <div class="price-breakdown-row">
-                        <span>Base Price (2 Adults)</span>
-                        <span class="font-semibold text-dark">17,998/-</span>
+                        <span>Base Price (<asp:Label ID="lblPaxSummary" runat="server" Text="2 Adults"></asp:Label>)</span>
+                        <span class="font-semibold text-dark"><asp:Label ID="lblBasePriceSummary" runat="server" Text="17,998/-"></asp:Label></span>
                     </div>
                     <div class="price-breakdown-row">
                         <span>Taxes &amp; Fees (18% GST)</span>
-                        <span class="font-semibold text-dark">3,239/-</span>
+                        <span class="font-semibold text-dark"><asp:Label ID="lblGstSummary" runat="server" Text="3,239/-"></asp:Label></span>
                     </div>
                     <div class="price-total-row">
                         <span>Total Payable</span>
-                        <span class="text-primary font-bold">21,237/-</span>
+                        <span class="text-primary font-bold"><asp:Label ID="lblTotalPayableSummary" runat="server" Text="21,237/-"></asp:Label></span>
                     </div>
                 </div>
 
-                <asp:Button ID="btnConfirmPay" runat="server" Text="🔒 Confirm &amp; Pay" CssClass="btn btn-dark btn-block btn-lg" OnClick="btnConfirmPay_Click" />
+                <asp:HiddenField ID="hfTourId" runat="server" Value="1" />
+                <asp:HiddenField ID="hfScheduleId" runat="server" Value="1" />
+                <asp:HiddenField ID="hfBasePrice" runat="server" Value="8999" />
+                <asp:HiddenField ID="hfTotalAmount" runat="server" Value="21237.00" />
+
+                <asp:Button ID="btnConfirmPay" runat="server" Text="Confirm & Pay" CssClass="btn btn-dark btn-block btn-lg" OnClick="btnConfirmPay_Click" />
             </div>
         </div>
     </div>

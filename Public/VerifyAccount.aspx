@@ -23,7 +23,7 @@
         </div>
 
         <div style="margin-top: 32px;">
-            <asp:Button ID="btnVerify" runat="server" Text="Verify &amp; Proceed" CssClass="btn btn-primary btn-block btn-lg" OnClick="btnVerify_Click" />
+            <asp:Button ID="btnVerify" runat="server" Text="Verify & Proceed" CssClass="btn btn-primary btn-block btn-lg" OnClick="btnVerify_Click" />
         </div>
 
         <div class="secure-notice">

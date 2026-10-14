@@ -10,7 +10,7 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
-        <a href='<%= ResolveUrl("~/User/BrowseTours.aspx") %>'>Browse Tours</a> &gt; <span class="text-dark font-medium">Goa Beach Adventure</span>
+        <a href='<%= ResolveUrl("~/User/BrowseTours.aspx") %>'>Browse Tours</a> &gt; <span class="text-dark font-medium"><asp:Literal ID="litBreadcrumbName" runat="server">Goa Beach Adventure</asp:Literal></span>
     </div>
 
     <div class="tour-details-layout">
@@ -18,13 +18,13 @@
         <div>
             <!-- Hero Image Box -->
             <div class="tour-hero-img-box">
-                <img src='<%= ResolveUrl("~/Assets/images/goa-details.jpg") %>' alt="Goa Beach Adventure" />
+                <asp:Image ID="imgTourHero" runat="server" ImageUrl="~/Assets/images/goa-details.jpg" AlternateText="Tour Image" />
             </div>
 
-            <h2 class="tour-detail-title">Goa Beach Adventure</h2>
+            <h2 class="tour-detail-title"><asp:Literal ID="litTourTitle" runat="server">Goa Beach Adventure</asp:Literal></h2>
             <div class="tour-detail-location">
                 <svg class="icon-svg text-primary" style="width:16px; height:16px;" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                <span>Goa, India</span>
+                <span><asp:Literal ID="litLocation" runat="server">Goa, India</asp:Literal></span>
             </div>
 
             <!-- Meta Pills -->
@@ -35,7 +35,7 @@
                     </div>
                     <div>
                         <div class="meta-pill-label">Duration</div>
-                        <div class="meta-pill-value">4 Days / 3 Nights</div>
+                        <div class="meta-pill-value"><asp:Literal ID="litDuration" runat="server">4 Days / 3 Nights</asp:Literal></div>
                     </div>
                 </div>
 
@@ -147,7 +147,7 @@
             <div class="sticky-book-card">
                 <div class="book-price-row">
                     <div style="font-size: 13px; color: var(--text-muted);">Starting from</div>
-                    <div class="book-price-amount">18,000/-</div>
+                    <div class="book-price-amount"><asp:Literal ID="litPrice" runat="server">18,000/-</asp:Literal></div>
                     <div class="book-price-note">Price per adult, inclusive of taxes.</div>
                 </div>
 
@@ -184,7 +184,7 @@
                     <div style="font-weight: 600; font-size: 13px; color: var(--text-heading); margin-bottom: 4px;">Need Help Booking?</div>
                     <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Our travel experts are ready to assist you.</div>
                     <div style="font-size: 14px; font-weight: 700; color: var(--primary);">
-                        &#128222; +91 800 123 4567
+                        <i class="fas fa-phone-alt" style="margin-right: 6px;"></i> +91 800 123 4567
                     </div>
                 </div>
 
