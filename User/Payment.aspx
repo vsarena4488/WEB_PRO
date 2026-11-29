@@ -47,7 +47,7 @@
 
                     <div class="form-group">
                         <label class="form-label" for="<%= txtCardName.ClientID %>">Name on Card</label>
-                        <asp:TextBox ID="txtCardName" runat="server" CssClass="form-control" Text="Arjun Kothivar" placeholder="e.g. John Doe"></asp:TextBox>
+                        <asp:TextBox ID="txtCardName" runat="server" CssClass="form-control" placeholder="e.g. John Doe"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvCardName" runat="server" ControlToValidate="txtCardName" ErrorMessage="Cardholder name is required" CssClass="val-error" Display="Dynamic" ValidationGroup="vgPayment" />
                     </div>
 
@@ -124,13 +124,13 @@
                 <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-light);">
                     <div style="font-weight: 600; font-size: 14px; color: var(--text-heading); margin-bottom: 8px;">Contact Details</div>
                     <div style="font-size: 13px; color: var(--text-heading); font-weight: 500;">
-                        <asp:Label ID="lblContactName" runat="server" Text="Arjun Kothivar"></asp:Label>
+                        <asp:Label ID="lblContactName" runat="server"></asp:Label>
                     </div>
                     <div style="font-size: 13px; color: var(--text-muted);">
-                        <asp:Label ID="lblContactEmail" runat="server" Text="arjun@example.com"></asp:Label>
+                        <asp:Label ID="lblContactEmail" runat="server"></asp:Label>
                     </div>
                     <div style="font-size: 13px; color: var(--text-muted);">
-                        <asp:Label ID="lblContactPhone" runat="server" Text="+91 9328206703"></asp:Label>
+                        <asp:Label ID="lblContactPhone" runat="server"></asp:Label>
                     </div>
                 </div>
 

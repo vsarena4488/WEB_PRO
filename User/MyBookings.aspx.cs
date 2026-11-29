@@ -8,6 +8,13 @@ public partial class User_MyBookings : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["UserId"] == null)
+        {
+            Response.Redirect("~/Public/Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
+        }
+
         if (Request.QueryString["booked"] == "1")
         {
             pnlBookingSuccess.Visible = true;
@@ -26,10 +33,12 @@ public partial class User_MyBookings : System.Web.UI.Page
 
     private void LoadUserBookings()
     {
+        if (Session["UserId"] == null) return;
+        int userId = Convert.ToInt32(Session["UserId"]);
+
         try
         {
-            int userId = Session["UserId"] != null ? Convert.ToInt32(Session["UserId"]) : 1;
-
+            // Strictly isolated by logged-in user
             string query = @"SELECT b.[BookingId], b.[BookingCode], b.[UserId], b.[TourId], b.[ScheduleId],
                                     b.[FirstName], b.[LastName], b.[Adults], b.[Children],
                                     b.[TotalAmount], ISNULL(b.[PaymentMethod], 'Card') as [PaymentMethod],
@@ -60,8 +69,10 @@ public partial class User_MyBookings : System.Web.UI.Page
                 pnlNoBookings.Visible = true;
             }
         }
-        catch (Exception ex)
+        catch
         {
+            rptBookings.DataSource = null;
+            rptBookings.DataBind();
             pnlNoBookings.Visible = true;
         }
     }
@@ -70,15 +81,50 @@ public partial class User_MyBookings : System.Web.UI.Page
     {
         if (e.CommandName == "CancelBooking")
         {
+            if (Session["UserId"] == null) return;
+            int userId = Convert.ToInt32(Session["UserId"]);
             int bookingId = Convert.ToInt32(e.CommandArgument);
+
             try
             {
-                // Update booking status to Cancelled
-                string cancelQuery = "UPDATE [dbo].[Bookings] SET [BookingStatus] = 'Cancelled' WHERE [BookingId] = @BookingId";
-                SqlParameter[] p = { new SqlParameter("@BookingId", SqlDbType.Int) { Value = bookingId } };
-                DbHelper.ExecuteNonQuery(cancelQuery, p);
+                // Strict isolation check & retrieve seat count to restore inventory
+                DataTable dt = DbHelper.ExecuteDataTable(
+                    "SELECT [ScheduleId], [Adults], [Children], [BookingStatus] FROM [dbo].[Bookings] WHERE [BookingId] = @Id AND [UserId] = @UserId",
+                    new SqlParameter[] { 
+                        new SqlParameter("@Id", bookingId),
+                        new SqlParameter("@UserId", userId)
+                    });
 
-                // Re-load list
+                if (dt.Rows.Count > 0)
+                {
+                    string prevStatus = dt.Rows[0]["BookingStatus"].ToString();
+                    if (prevStatus != "Cancelled")
+                    {
+                        if (dt.Rows[0]["ScheduleId"] != DBNull.Value)
+                        {
+                            int schId = Convert.ToInt32(dt.Rows[0]["ScheduleId"]);
+                            int totalGuests = Convert.ToInt32(dt.Rows[0]["Adults"]) + Convert.ToInt32(dt.Rows[0]["Children"]);
+                            DbHelper.ExecuteNonQuery(
+                                "UPDATE [dbo].[TourSchedules] SET [AvailableSeats] = [AvailableSeats] + @Seats WHERE [ScheduleId] = @SchId",
+                                new SqlParameter[] {
+                                    new SqlParameter("@Seats", totalGuests),
+                                    new SqlParameter("@SchId", schId)
+                                });
+                        }
+
+                        DbHelper.ExecuteNonQuery(
+                            "UPDATE [dbo].[Bookings] SET [BookingStatus] = 'Cancelled' WHERE [BookingId] = @Id AND [UserId] = @UserId",
+                            new SqlParameter[] {
+                                new SqlParameter("@Id", bookingId),
+                                new SqlParameter("@UserId", userId)
+                            });
+
+                        DbHelper.ExecuteNonQuery(@"INSERT INTO [dbo].[AdminActivities] ([ActivityType], [Title], [Description], [BadgeColor], [CreatedAt])
+                            VALUES ('Booking', 'Booking Cancelled by User', @Desc, 'red', GETDATE())",
+                            new SqlParameter[] { new SqlParameter("@Desc", "User ID " + userId + " cancelled booking ID " + bookingId) });
+                    }
+                }
+
                 LoadUserBookings();
             }
             catch
@@ -116,4 +162,3 @@ public partial class User_MyBookings : System.Web.UI.Page
         return "badge-upcoming";
     }
 }
-

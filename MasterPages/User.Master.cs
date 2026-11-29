@@ -9,11 +9,9 @@ public partial class MasterPages_User : System.Web.UI.MasterPage
     {
         if (Session["UserId"] == null)
         {
-            // Default user fallback so testing direct pages works seamlessly
-            Session["UserId"] = 1;
-            Session["FullName"] = "Arjun Kothivar";
-            Session["Email"] = "arjun@example.com";
-            Session["Role"] = "User";
+            Response.Redirect("~/Public/Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
         }
     }
 
@@ -44,4 +42,3 @@ public partial class MasterPages_User : System.Web.UI.MasterPage
         return pageNames.Any(p => string.Equals(currentPage, p, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
     }
 }
-

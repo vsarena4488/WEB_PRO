@@ -213,7 +213,6 @@
             padding-right: 42px !important;
         }
 
-        /* Suppress browser native password reveal icon (Microsoft Edge / IE) */
         input[type="password"]::-ms-reveal,
         input[type="password"]::-ms-clear {
             display: none !important;
@@ -261,11 +260,6 @@
             font-weight: 500 !important;
         }
 
-        .val-error[style*="display:none"],
-        .val-error[style*="display: none"] {
-            display: none !important;
-        }
-
         .admin-alert-success {
             background-color: #ecfdf5 !important;
             border: 1px solid #a7f3d0 !important;
@@ -276,6 +270,18 @@
             align-items: center !important;
             justify-content: space-between !important;
             color: #065f46 !important;
+        }
+
+        .admin-alert-error {
+            background-color: #fef2f2 !important;
+            border: 1px solid #fecaca !important;
+            border-radius: 12px !important;
+            padding: 14px 18px !important;
+            margin-bottom: 24px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            color: #991b1b !important;
         }
 
         .alert-content {
@@ -289,6 +295,11 @@
             color: #059669 !important;
         }
 
+        .alert-icon-error {
+            font-size: 1.35rem !important;
+            color: #dc2626 !important;
+        }
+
         .alert-title {
             font-weight: 700 !important;
             font-size: 0.92rem !important;
@@ -298,7 +309,7 @@
         .alert-close {
             background: transparent !important;
             border: none !important;
-            color: #059669 !important;
+            color: inherit !important;
             font-size: 1.25rem !important;
             cursor: pointer !important;
             line-height: 1 !important;
@@ -342,7 +353,7 @@
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
-    <!-- Success Feedback Alert -->
+    <!-- Feedback Alerts -->
     <asp:Panel ID="pnlAdminSuccess" runat="server" Visible="false" CssClass="admin-alert-success">
         <div class="alert-content">
             <i class="fas fa-check-circle alert-icon"></i>
@@ -354,20 +365,36 @@
         <button type="button" class="alert-close" onclick="this.closest('.admin-alert-success').style.display='none';">&times;</button>
     </asp:Panel>
 
+    <asp:Panel ID="pnlAdminError" runat="server" Visible="false" CssClass="admin-alert-error">
+        <div class="alert-content">
+            <i class="fas fa-exclamation-circle alert-icon-error"></i>
+            <div>
+                <div class="alert-title">Error</div>
+                <asp:Label ID="lblErrorMessage" runat="server" Text="An error occurred while updating the profile."></asp:Label>
+            </div>
+        </div>
+        <button type="button" class="alert-close" onclick="this.closest('.admin-alert-error').style.display='none';">&times;</button>
+    </asp:Panel>
+
     <div class="admin-profile-layout">
         <!-- Left Column: Admin Profile Card -->
         <div>
             <div class="admin-profile-sidebar-card">
                 <div class="admin-avatar-container" onclick="document.getElementById('avatarUploadInput').click();" title="Click to upload profile photo">
-                    <div id="avatarCircle" class="admin-avatar-main">VS</div>
+                    <div id="avatarCircle" class="admin-avatar-main">
+                        <asp:Label ID="lblSidebarInitials" runat="server" Text="VS" />
+                    </div>
                     <div class="admin-avatar-badge" title="Upload new photo">
                         <i class="fas fa-camera"></i>
                     </div>
                     <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this);" />
                 </div>
-                <h3 class="admin-user-fullname">Vishalkumar Sarena</h3>
+                <h3 class="admin-user-fullname">
+                    <asp:Label ID="lblSidebarFullName" runat="server" Text="Administrator" />
+                </h3>
                 <span class="admin-role-pill">
-                    <i class="fas fa-shield-alt"></i> Super Administrator
+                    <i class="fas fa-shield-alt"></i>
+                    <asp:Label ID="lblSidebarRole" runat="server" Text="Super Administrator" />
                 </span>
 
                 <div class="admin-meta-list">
@@ -375,28 +402,25 @@
                         <i class="far fa-envelope meta-icon"></i>
                         <div>
                             <span class="meta-label">Email Address</span>
-                            <span class="meta-value">vsarena753@rku.ac.in</span>
-                        </div>
-                    </div>
-                    <div class="admin-meta-item">
-                        <i class="fas fa-phone-alt meta-icon"></i>
-                        <div>
-                            <span class="meta-label">Mobile Number</span>
-                            <span class="meta-value">+91 98765 43210</span>
+                            <span class="meta-value">
+                                <asp:Label ID="lblSidebarEmail" runat="server" Text="admin@tourbook.in" />
+                            </span>
                         </div>
                     </div>
                     <div class="admin-meta-item">
                         <i class="fas fa-map-marker-alt meta-icon"></i>
                         <div>
-                            <span class="meta-label">Office Location</span>
-                            <span class="meta-value">Rajkot, Gujarat</span>
+                            <span class="meta-label">System Role</span>
+                            <span class="meta-value">Authorized Portal Admin</span>
                         </div>
                     </div>
                     <div class="admin-meta-item">
                         <i class="far fa-calendar-alt meta-icon"></i>
                         <div>
                             <span class="meta-label">Admin Since</span>
-                            <span class="meta-value">January 2026</span>
+                            <span class="meta-value">
+                                <asp:Label ID="lblSidebarJoined" runat="server" Text="January 2026" />
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -417,32 +441,19 @@
                 <div class="admin-form-grid-2">
                     <div class="admin-form-group">
                         <label class="admin-form-label">First Name</label>
-                        <asp:TextBox ID="txtAdminFirstName" runat="server" CssClass="admin-form-control" Text="Vishalkumar" placeholder="Enter your first name"></asp:TextBox>
+                        <asp:TextBox ID="txtAdminFirstName" runat="server" CssClass="admin-form-control" placeholder="Enter your first name"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvAdminFirst" runat="server" ControlToValidate="txtAdminFirstName" ErrorMessage="First name is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAdminProfile" />
                     </div>
                     <div class="admin-form-group">
                         <label class="admin-form-label">Last Name</label>
-                        <asp:TextBox ID="txtAdminLastName" runat="server" CssClass="admin-form-control" Text="Sarena" placeholder="Enter your last name"></asp:TextBox>
+                        <asp:TextBox ID="txtAdminLastName" runat="server" CssClass="admin-form-control" placeholder="Enter your last name"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvAdminLast" runat="server" ControlToValidate="txtAdminLastName" ErrorMessage="Last name is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAdminProfile" />
                     </div>
                 </div>
 
-                <div class="admin-form-grid-2">
-                    <div class="admin-form-group">
-                        <label class="admin-form-label">Email Address <span style="font-weight: 400; color: #94a3b8;">(Primary Admin)</span></label>
-                        <asp:TextBox ID="txtAdminEmail" runat="server" CssClass="admin-form-control is-readonly" ReadOnly="true" Text="vsarena753@rku.ac.in" placeholder="admin@tourbook.in"></asp:TextBox>
-                    </div>
-                    <div class="admin-form-group">
-                        <label class="admin-form-label">Mobile Number</label>
-                        <asp:TextBox ID="txtAdminPhone" runat="server" CssClass="admin-form-control" Text="+91 98765 43210" placeholder="e.g. +91 98765 43210"></asp:TextBox>
-                        <asp:RequiredFieldValidator ID="rfvAdminPhone" runat="server" ControlToValidate="txtAdminPhone" ErrorMessage="Mobile number is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAdminProfile" />
-                        <asp:RegularExpressionValidator ID="revAdminPhone" runat="server" ControlToValidate="txtAdminPhone" ValidationExpression="^(\+?\d{1,4}[\s-]?)?\(?\d{1,4}\)?[\s-]?\d{1,4}[\s-]?\d{1,9}$" ErrorMessage="Enter a valid mobile number (e.g. +91 98765 43210)." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAdminProfile" />
-                    </div>
-                </div>
-
                 <div class="admin-form-group">
-                    <label class="admin-form-label">Location / City</label>
-                    <asp:TextBox ID="txtAdminLocation" runat="server" CssClass="admin-form-control" Text="Rajkot, Gujarat" placeholder="City, State"></asp:TextBox>
+                    <label class="admin-form-label">Email Address <span style="font-weight: 400; color: #94a3b8;">(Primary Admin)</span></label>
+                    <asp:TextBox ID="txtAdminEmail" runat="server" CssClass="admin-form-control is-readonly" ReadOnly="true"></asp:TextBox>
                 </div>
 
                 <div style="display: flex; justify-content: flex-end; margin-top: 24px;">
@@ -463,7 +474,7 @@
                     <label class="admin-form-label">Current Password</label>
                     <div class="password-input-wrapper">
                         <asp:TextBox ID="txtAdminCurrentPass" runat="server" TextMode="Password" CssClass="admin-form-control" placeholder="Enter current password"></asp:TextBox>
-                        <button type="button" class="btn-eye-toggle" onclick="togglePassVisibility('MainContent_txtAdminCurrentPass', this)" aria-label="Toggle password">
+                        <button type="button" class="btn-eye-toggle" onclick="togglePassVisibility('<%= txtAdminCurrentPass.ClientID %>', this)" aria-label="Toggle password">
                             <i class="far fa-eye"></i>
                         </button>
                     </div>
@@ -475,7 +486,7 @@
                         <label class="admin-form-label">New Password</label>
                         <div class="password-input-wrapper">
                             <asp:TextBox ID="txtAdminNewPass" runat="server" TextMode="Password" CssClass="admin-form-control" placeholder="Enter new password (min. 6 chars)"></asp:TextBox>
-                            <button type="button" class="btn-eye-toggle" onclick="togglePassVisibility('MainContent_txtAdminNewPass', this)" aria-label="Toggle password">
+                            <button type="button" class="btn-eye-toggle" onclick="togglePassVisibility('<%= txtAdminNewPass.ClientID %>', this)" aria-label="Toggle password">
                                 <i class="far fa-eye"></i>
                             </button>
                         </div>
@@ -486,7 +497,7 @@
                         <label class="admin-form-label">Confirm New Password</label>
                         <div class="password-input-wrapper">
                             <asp:TextBox ID="txtAdminConfirmPass" runat="server" TextMode="Password" CssClass="admin-form-control" placeholder="Confirm new password"></asp:TextBox>
-                            <button type="button" class="btn-eye-toggle" onclick="togglePassVisibility('MainContent_txtAdminConfirmPass', this)" aria-label="Toggle password">
+                            <button type="button" class="btn-eye-toggle" onclick="togglePassVisibility('<%= txtAdminConfirmPass.ClientID %>', this)" aria-label="Toggle password">
                                 <i class="far fa-eye"></i>
                             </button>
                         </div>

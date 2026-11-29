@@ -19,7 +19,6 @@
             <label class="form-label" for="<%= txtEmail.ClientID %>">Email or Username</label>
             <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="Your Email or Username"></asp:TextBox>
             <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email address or username is required" CssClass="val-error" Display="Dynamic" />
-            <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^([\w-\.]+@([\w-]+\.)+[\w-]{2,4}|[a-zA-Z0-9_\.]{3,30})$" ErrorMessage="Enter a valid email or username" CssClass="val-error" Display="Dynamic" />
         </div>
 
         <div class="form-group">

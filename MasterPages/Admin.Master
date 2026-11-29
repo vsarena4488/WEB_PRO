@@ -583,7 +583,7 @@ input::-webkit-credentials-auto-fill-button { visibility: hidden !important; poi
                         <span>Admin Profile</span>
                     </a>
                     <div class="sidebar-divider"></div>
-                    <a href='<%= ResolveUrl("~/Public/Login.aspx") %>' class="sidebar-link">
+                    <a href='<%= ResolveUrl("~/Public/Login.aspx?logout=1") %>' class="sidebar-link">
                         <i class="fas fa-sign-out-alt"></i>
                         <span>Logout</span>
                     </a>
@@ -600,7 +600,7 @@ input::-webkit-credentials-auto-fill-button { visibility: hidden !important; poi
                     <div class="topbar-right">
                         <a href='<%= ResolveUrl("~/Admin/Profile.aspx") %>' class="topbar-user">
                             <div class="topbar-user-avatar"><i class="fas fa-user"></i></div>
-                            <span>Hello, vishal</span>
+                            <span>Hello, <%= GetAdminGreeting() %></span>
                             <i class="fas fa-chevron-down" style="font-size: 0.7rem; color: var(--text-gray);"></i>
                         </a>
                     </div>

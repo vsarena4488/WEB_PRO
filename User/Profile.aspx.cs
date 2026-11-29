@@ -5,7 +5,7 @@ using System.Web.UI;
 
 public partial class User_Profile : System.Web.UI.Page
 {
-    private int CurrentUserId
+    private int? CurrentUserId
     {
         get
         {
@@ -13,12 +13,19 @@ public partial class User_Profile : System.Web.UI.Page
             {
                 return uid;
             }
-            return 1; // Default traveler account for testing/fallback
+            return null;
         }
     }
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (CurrentUserId == null)
+        {
+            Response.Redirect("~/Public/Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
+        }
+
         if (!IsPostBack)
         {
             LoadUserProfile();
@@ -27,18 +34,20 @@ public partial class User_Profile : System.Web.UI.Page
 
     private void LoadUserProfile()
     {
+        if (CurrentUserId == null) return;
+
         try
         {
             pnlProfileSuccess.Visible = false;
             pnlProfileError.Visible = false;
 
             string sql = "SELECT TOP 1 UserId, FullName, Email, Phone, Address, Status FROM [dbo].[Users] WHERE UserId = @UserId";
-            DataTable dt = DbHelper.ExecuteDataTable(sql, new SqlParameter("@UserId", CurrentUserId));
+            DataTable dt = DbHelper.ExecuteDataTable(sql, new SqlParameter("@UserId", SqlDbType.Int) { Value = CurrentUserId.Value });
 
             if (dt.Rows.Count > 0)
             {
                 DataRow r = dt.Rows[0];
-                string fullName = r["FullName"] != DBNull.Value ? r["FullName"].ToString().Trim() : "Traveler";
+                string fullName = r["FullName"] != DBNull.Value ? r["FullName"].ToString().Trim() : "";
                 string email = r["Email"] != DBNull.Value ? r["Email"].ToString().Trim() : "";
                 string phone = r["Phone"] != DBNull.Value ? r["Phone"].ToString().Trim() : "";
                 string address = r["Address"] != DBNull.Value ? r["Address"].ToString().Trim() : "";
@@ -58,9 +67,17 @@ public partial class User_Profile : System.Web.UI.Page
                 txtPhone.Text = phone;
                 txtLocation.Text = address;
 
-                litSummaryName.Text = fullName;
+                litSummaryName.Text = !string.IsNullOrEmpty(fullName) ? fullName : "Traveler";
                 litAvatarInitials.Text = GetInitials(fullName);
             }
+            else
+            {
+                Response.Redirect("~/Public/Login.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
+            }
+        }
+        catch (System.Threading.ThreadAbortException)
+        {
         }
         catch (Exception ex)
         {
@@ -82,6 +99,13 @@ public partial class User_Profile : System.Web.UI.Page
 
     protected void btnSaveProfile_Click(object sender, EventArgs e)
     {
+        if (CurrentUserId == null)
+        {
+            Response.Redirect("~/Public/Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
+        }
+
         Page.Validate("vgProfile");
         if (Page.IsValid)
         {
@@ -100,17 +124,21 @@ public partial class User_Profile : System.Web.UI.Page
                         Address = @Address 
                     WHERE UserId = @UserId";
 
-                int affected = DbHelper.ExecuteNonQuery(sql,
-                    new SqlParameter("@FullName", fullName),
-                    new SqlParameter("@Email", email),
-                    new SqlParameter("@Phone", phone),
-                    new SqlParameter("@Address", address),
-                    new SqlParameter("@UserId", CurrentUserId));
+                SqlParameter[] p = {
+                    new SqlParameter("@FullName", SqlDbType.NVarChar, 100) { Value = fullName },
+                    new SqlParameter("@Email", SqlDbType.NVarChar, 150) { Value = email },
+                    new SqlParameter("@Phone", SqlDbType.NVarChar, 30) { Value = (object)phone ?? DBNull.Value },
+                    new SqlParameter("@Address", SqlDbType.NVarChar, 250) { Value = (object)address ?? DBNull.Value },
+                    new SqlParameter("@UserId", SqlDbType.Int) { Value = CurrentUserId.Value }
+                };
+
+                int affected = DbHelper.ExecuteNonQuery(sql, p);
 
                 if (affected > 0)
                 {
                     Session["FullName"] = fullName;
                     Session["Email"] = email;
+                    Session["Phone"] = phone;
 
                     litSummaryName.Text = fullName;
                     litAvatarInitials.Text = GetInitials(fullName);
@@ -135,6 +163,13 @@ public partial class User_Profile : System.Web.UI.Page
 
     protected void btnSavePassword_Click(object sender, EventArgs e)
     {
+        if (CurrentUserId == null)
+        {
+            Response.Redirect("~/Public/Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
+        }
+
         Page.Validate("vgPassword");
         if (Page.IsValid)
         {
@@ -143,9 +178,12 @@ public partial class User_Profile : System.Web.UI.Page
                 string newPassword = txtNewPassword.Text.Trim();
 
                 string sql = "UPDATE [dbo].[Users] SET Password = @Password WHERE UserId = @UserId";
-                int affected = DbHelper.ExecuteNonQuery(sql,
-                    new SqlParameter("@Password", newPassword),
-                    new SqlParameter("@UserId", CurrentUserId));
+                SqlParameter[] p = {
+                    new SqlParameter("@Password", SqlDbType.NVarChar, 100) { Value = newPassword },
+                    new SqlParameter("@UserId", SqlDbType.Int) { Value = CurrentUserId.Value }
+                };
+
+                int affected = DbHelper.ExecuteNonQuery(sql, p);
 
                 if (affected > 0)
                 {
@@ -171,6 +209,7 @@ public partial class User_Profile : System.Web.UI.Page
 
     protected void btnCancel_Click(object sender, EventArgs e)
     {
-        Response.Redirect("~/User/Dashboard.aspx");
+        Response.Redirect("~/User/Dashboard.aspx", false);
+        Context.ApplicationInstance.CompleteRequest();
     }
 }

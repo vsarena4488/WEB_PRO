@@ -10,6 +10,10 @@
             <p class="auth-card-subtitle">Join us today! Please fill in your details below.</p>
         </div>
 
+        <asp:Panel ID="pnlRegisterError" runat="server" Visible="false" CssClass="val-error" style="padding:10px 14px; margin-bottom:16px; width:100%; text-align:center; background-color:#fee2e2; border-radius:6px; color:#991b1b; font-weight:600; display:block;">
+            <asp:Literal ID="litRegisterError" runat="server" />
+        </asp:Panel>
+
         <asp:ValidationSummary ID="vsRegister" runat="server" CssClass="validation-summary-errors" DisplayMode="BulletList" HeaderText="Please correct the following errors:" />
 
         <div class="form-row">

@@ -34,11 +34,11 @@
     <!-- Profile Header Card -->
     <div class="profile-summary-card">
         <div class="profile-avatar-wrap">
-            <div class="profile-avatar-badge"><asp:Literal ID="litAvatarInitials" runat="server">AK</asp:Literal></div>
+            <div class="profile-avatar-badge"><asp:Literal ID="litAvatarInitials" runat="server"></asp:Literal></div>
             <div class="profile-avatar-dot"></div>
         </div>
         <div class="profile-summary-info">
-            <h2 class="profile-summary-name"><asp:Literal ID="litSummaryName" runat="server">Arjun Kothivar</asp:Literal></h2>
+            <h2 class="profile-summary-name"><asp:Literal ID="litSummaryName" runat="server"></asp:Literal></h2>
             <span class="profile-summary-role">Traveler Account</span>
         </div>
     </div>
@@ -66,21 +66,21 @@
             <!-- First Name -->
             <div class="profile-field-group">
                 <label class="profile-field-label">First Name</label>
-                <asp:TextBox ID="txtFirstName" runat="server" CssClass="profile-field-input" Text="Arjun" placeholder="Enter first name" />
+                <asp:TextBox ID="txtFirstName" runat="server" CssClass="profile-field-input" placeholder="Enter first name" />
                 <asp:RequiredFieldValidator ID="rfvFirstName" runat="server" ControlToValidate="txtFirstName" ErrorMessage="First name is required" CssClass="val-error-text" Display="Dynamic" ValidationGroup="vgProfile" />
             </div>
 
             <!-- Last Name -->
             <div class="profile-field-group">
                 <label class="profile-field-label">Last Name</label>
-                <asp:TextBox ID="txtLastName" runat="server" CssClass="profile-field-input" Text="Kothivar" placeholder="Enter last name" />
+                <asp:TextBox ID="txtLastName" runat="server" CssClass="profile-field-input" placeholder="Enter last name" />
                 <asp:RequiredFieldValidator ID="rfvLastName" runat="server" ControlToValidate="txtLastName" ErrorMessage="Last name is required" CssClass="val-error-text" Display="Dynamic" ValidationGroup="vgProfile" />
             </div>
 
             <!-- Email Address -->
             <div class="profile-field-group">
                 <label class="profile-field-label">Email Address</label>
-                <asp:TextBox ID="txtEmail" runat="server" CssClass="profile-field-input" Text="akothivar063@rku.ac.in" placeholder="Enter email address" />
+                <asp:TextBox ID="txtEmail" runat="server" CssClass="profile-field-input" placeholder="Enter email address" />
                 <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required" CssClass="val-error-text" Display="Dynamic" ValidationGroup="vgProfile" />
                 <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" ErrorMessage="Valid email required" CssClass="val-error-text" Display="Dynamic" ValidationGroup="vgProfile" />
             </div>
@@ -88,7 +88,7 @@
             <!-- Phone Number -->
             <div class="profile-field-group">
                 <label class="profile-field-label">Phone Number</label>
-                <asp:TextBox ID="txtPhone" runat="server" CssClass="profile-field-input" Text="+91 9328206703" placeholder="Enter phone number" />
+                <asp:TextBox ID="txtPhone" runat="server" CssClass="profile-field-input" placeholder="Enter phone number" />
                 <asp:RequiredFieldValidator ID="rfvPhone" runat="server" ControlToValidate="txtPhone" ErrorMessage="Phone number is required" CssClass="val-error-text" Display="Dynamic" ValidationGroup="vgProfile" />
                 <asp:RegularExpressionValidator ID="revPhone" runat="server" ControlToValidate="txtPhone" ValidationExpression="^(\+?\d{1,4}[\s-]?)?\(?\d{1,4}\)?[\s-]?\d{1,4}[\s-]?\d{1,9}$" ErrorMessage="Enter a valid phone number" CssClass="val-error-text" Display="Dynamic" ValidationGroup="vgProfile" />
             </div>
@@ -97,7 +97,7 @@
             <div class="profile-field-group">
                 <label class="profile-field-label">Date of Birth</label>
                 <div class="profile-input-with-icon">
-                    <asp:TextBox ID="txtDob" runat="server" CssClass="profile-field-input" Text="22 Jul 2006" placeholder="Select date of birth (e.g. 22 Jul 2006)" />
+                    <asp:TextBox ID="txtDob" runat="server" CssClass="profile-field-input" placeholder="Select date of birth (e.g. 22 Jul 2006)" />
                     <i class="far fa-calendar-alt profile-input-icon"></i>
                 </div>
             </div>
@@ -105,7 +105,7 @@
             <!-- City / Location -->
             <div class="profile-field-group">
                 <label class="profile-field-label">City / Location</label>
-                <asp:TextBox ID="txtLocation" runat="server" CssClass="profile-field-input" Text="Rajkot, Gujarat" placeholder="Enter city / location" />
+                <asp:TextBox ID="txtLocation" runat="server" CssClass="profile-field-input" placeholder="Enter city / location" />
             </div>
         </div>
 

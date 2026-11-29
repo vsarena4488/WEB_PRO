@@ -1,6 +1,36 @@
 <%@ Page Title="Browse Tours" Language="C#" MasterPageFile="~/MasterPages/User.Master" AutoEventWireup="true" CodeFile="BrowseTours.aspx.cs" Inherits="User_BrowseTours" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        .wishlist-toggle-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            z-index: 5;
+        }
+        .wishlist-toggle-btn:hover {
+            transform: scale(1.08);
+            background: #ffffff;
+        }
+        .wishlist-toggle-btn.is-active i {
+            color: #ef4444 !important;
+        }
+        .wishlist-toggle-btn i {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+    </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="TitleContent" runat="server">
@@ -11,7 +41,7 @@
     <!-- Filter Bar -->
     <div class="browse-filter-bar">
         <div class="browse-search-row">
-            <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" placeholder="Search by tour name or destination..."></asp:TextBox>
+            <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" placeholder="Search by tour name, location, or description..."></asp:TextBox>
             <asp:Button ID="btnSearch" runat="server" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
         </div>
 
@@ -19,12 +49,6 @@
             <div class="browse-filter-item">
                 <asp:DropDownList ID="ddlDestination" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="Filter_Changed">
                     <asp:ListItem Text="All Destinations" Value="" />
-                    <asp:ListItem Text="Goa, India" Value="goa" />
-                    <asp:ListItem Text="Paris, France" Value="paris" />
-                    <asp:ListItem Text="Kerala, India" Value="kerala" />
-                    <asp:ListItem Text="Agra, India" Value="agra" />
-                    <asp:ListItem Text="Geneva, Switzerland" Value="geneva" />
-                    <asp:ListItem Text="Bali, Indonesia" Value="bali" />
                 </asp:DropDownList>
             </div>
 
@@ -49,10 +73,6 @@
             <div class="browse-filter-item">
                 <asp:DropDownList ID="ddlCategory" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="Filter_Changed">
                     <asp:ListItem Text="All Categories" Value="" />
-                    <asp:ListItem Text="Beach" Value="beach" />
-                    <asp:ListItem Text="Heritage & Culture" Value="heritage" />
-                    <asp:ListItem Text="Adventure & Mountain" Value="mountain" />
-                    <asp:ListItem Text="International" Value="intl" />
                 </asp:DropDownList>
             </div>
 
@@ -66,99 +86,35 @@
 
     <!-- Tours Count Header -->
     <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
-        Showing 1 to 6 of 24 tours
+        <asp:Label ID="lblTourCount" runat="server" Text="Showing all tours"></asp:Label>
     </div>
 
-    <!-- 6 Tours Grid -->
+    <!-- Dynamic Tours Grid -->
     <div class="tours-grid-3">
-        <!-- Tour 1: Goa Beach Tour -->
-        <div class="tour-card">
-            <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/goa.jpg") %>' alt="Goa Beach Tour" />
-            </div>
-            <h3 class="tour-card-title">Goa Beach Tour</h3>
-            <p class="tour-card-duration">3 Days | 2 Nights</p>
-            <div class="tour-card-bottom">
-                <span class="tour-card-price">8,999 /-</span>
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=1") %>' class="btn btn-outline btn-sm">View Details</a>
-            </div>
-        </div>
-
-        <!-- Tour 2: Manali Tour -->
-        <div class="tour-card">
-            <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/manali.jpg") %>' alt="Manali Tour" />
-            </div>
-            <h3 class="tour-card-title">Manali Tour</h3>
-            <p class="tour-card-duration">4 Days | 3 Nights</p>
-            <div class="tour-card-bottom">
-                <span class="tour-card-price">12,999 /-</span>
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=2") %>' class="btn btn-outline btn-sm">View Details</a>
-            </div>
-        </div>
-
-        <!-- Tour 3: Kerala Tour -->
-        <div class="tour-card">
-            <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/kerala.jpg") %>' alt="Kerala Tour" />
-            </div>
-            <h3 class="tour-card-title">Kerala Tour</h3>
-            <p class="tour-card-duration">4 Days | 3 Nights</p>
-            <div class="tour-card-bottom">
-                <span class="tour-card-price">13,999 /-</span>
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=3") %>' class="btn btn-outline btn-sm">View Details</a>
-            </div>
-        </div>
-
-        <!-- Tour 4: Himalayan Tour -->
-        <div class="tour-card">
-            <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/himalayan.jpg") %>' alt="Himalayan Tour" />
-            </div>
-            <h3 class="tour-card-title">Himalayan Tour</h3>
-            <p class="tour-card-duration">5 Days | 4 Nights</p>
-            <div class="tour-card-bottom">
-                <span class="tour-card-price">15,999 /-</span>
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=2") %>' class="btn btn-outline btn-sm">View Details</a>
-            </div>
-        </div>
-
-        <!-- Tour 5: Rajasthan Tour -->
-        <div class="tour-card">
-            <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/rajasthan.jpg") %>' alt="Rajasthan Tour" />
-            </div>
-            <h3 class="tour-card-title">Rajasthan Tour</h3>
-            <p class="tour-card-duration">6 Days | 5 Nights</p>
-            <div class="tour-card-bottom">
-                <span class="tour-card-price">18,999 /-</span>
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=4") %>' class="btn btn-outline btn-sm">View Details</a>
-            </div>
-        </div>
-
-        <!-- Tour 6: Paris Romantic Tour -->
-        <div class="tour-card">
-            <div class="tour-card-image-box">
-                <img src='<%= ResolveUrl("~/Assets/images/paris.jpg") %>' alt="Paris Romantic Tour" />
-            </div>
-            <h3 class="tour-card-title">Paris Romantic Tour</h3>
-            <p class="tour-card-duration">7 Days | 6 Nights</p>
-            <div class="tour-card-bottom">
-                <span class="tour-card-price">85,000 /-</span>
-                <a href='<%= ResolveUrl("~/User/TourDetails.aspx?tourId=5") %>' class="btn btn-outline btn-sm">View Details</a>
-            </div>
-        </div>
+        <asp:Repeater ID="rptTours" runat="server" OnItemCommand="rptTours_ItemCommand">
+            <ItemTemplate>
+                <div class="tour-card">
+                    <div class="tour-card-image-box">
+                        <asp:LinkButton ID="btnWishlist" runat="server" CommandName="ToggleWishlist" CommandArgument='<%# Eval("TourId") %>' CssClass='<%# "wishlist-toggle-btn " + (Convert.ToInt32(Eval("IsInWishlist")) == 1 ? "is-active" : "") %>' ToolTip='<%# Convert.ToInt32(Eval("IsInWishlist")) == 1 ? "Remove from Wishlist" : "Save to Wishlist" %>'>
+                            <i class='<%# Convert.ToInt32(Eval("IsInWishlist")) == 1 ? "fas fa-heart" : "far fa-heart" %>'></i>
+                        </asp:LinkButton>
+                        <img src='<%# ResolveUrl(Eval("CoverImage").ToString()) %>' alt='<%# Eval("TourName") %>' />
+                    </div>
+                    <h3 class="tour-card-title"><%# Eval("TourName") %></h3>
+                    <p class="tour-card-duration"><%# Eval("Duration") %></p>
+                    <div class="tour-card-bottom">
+                        <span class="tour-card-price"><%# string.Format("{0:N0}", Eval("BasePrice")) %> /-</span>
+                        <a href='<%# ResolveUrl("~/User/TourDetails.aspx?tourId=" + Eval("TourId")) %>' class="btn btn-outline btn-sm">View Details</a>
+                    </div>
+                </div>
+            </ItemTemplate>
+        </asp:Repeater>
     </div>
 
-    <!-- Pagination -->
-    <div style="display: flex; justify-content: center; margin-top: 32px;">
-        <div class="pagination">
-            <a href="javascript:void(0)" class="page-btn">&lt;</a>
-            <a href="javascript:void(0)" class="page-btn active">1</a>
-            <a href="javascript:void(0)" class="page-btn">2</a>
-            <a href="javascript:void(0)" class="page-btn">3</a>
-            <span style="padding: 0 4px; color: var(--text-light);">&hellip;</span>
-            <a href="javascript:void(0)" class="page-btn">&gt;</a>
-        </div>
-    </div>
+    <asp:Panel ID="pnlNoTours" runat="server" Visible="false" style="text-align: center; padding: 60px 20px; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; margin-top: 10px;">
+        <i class="fas fa-compass" style="font-size: 2.5rem; color: #cbd5e1; margin-bottom: 14px; display: block;"></i>
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: #334155; margin-bottom: 6px;">No tours match your search criteria</h3>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 20px;">Try adjusting your destination, category, or budget filters.</p>
+        <asp:Button ID="btnResetEmpty" runat="server" Text="Reset All Filters" CssClass="btn btn-primary" OnClick="btnReset_Click" />
+    </asp:Panel>
 </asp:Content>

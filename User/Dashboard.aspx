@@ -92,44 +92,32 @@
         </div>
 
         <!-- Latest Offers Section -->
-        <div class="section-header">
-            <h5>Latest Offers</h5>
-            <a href='<%= ResolveUrl("~/User/Offers.aspx") %>'>View all</a>
-        </div>
-        <div class="offers-grid">
-            <!-- Offer 1 -->
-            <div class="offer-card">
-                <div class="offer-img-box">
-                    <img src='<%= ResolveUrl("~/Assets/images/summer-special.jpg") %>' alt="Summer Special"
-                        class="offer-img" />
-                </div>
-                <div class="offer-content">
-                    <h5 class="offer-title">Summer Special</h5>
-                    <p class="offer-desc">Get 20% OFF on Goa Tours</p>
-                    <span class="offer-validity">Valid till 30 Jun 2025</span>
-                </div>
-                <div class="offer-discount">
-                    <div class="discount-percent">20%</div>
-                    <div class="discount-label">OFF</div>
-                </div>
+        <asp:Panel ID="pnlDashboardOffers" runat="server">
+            <div class="section-header">
+                <h5>Latest Offers</h5>
+                <a href='<%= ResolveUrl("~/User/Offers.aspx") %>'>View all</a>
             </div>
-            <!-- Offer 2 -->
-            <div class="offer-card">
-                <div class="offer-img-box">
-                    <img src='<%= ResolveUrl("~/Assets/images/himalayan-offer.jpg") %>' alt="Himalayan Offer"
-                        class="offer-img cover" />
-                </div>
-                <div class="offer-content">
-                    <h5 class="offer-title">Himalayan Offer</h5>
-                    <p class="offer-desc">Flat 15% OFF on Himachal &amp; Kashmir Tours</p>
-                    <span class="offer-validity">Valid till 15 Jul 2025</span>
-                </div>
-                <div class="offer-discount">
-                    <div class="discount-percent">15%</div>
-                    <div class="discount-label">OFF</div>
-                </div>
+            <div class="offers-grid">
+                <asp:Repeater ID="rptDashboardOffers" runat="server">
+                    <ItemTemplate>
+                        <div class="offer-card">
+                            <div class="offer-img-box" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-tag" style="font-size: 2rem; color: #2563eb;"></i>
+                            </div>
+                            <div class="offer-content">
+                                <h5 class="offer-title"><%# Eval("Title") %></h5>
+                                <p class="offer-desc">Code: <strong><%# Eval("OfferCode") %></strong> - <%# Eval("Description") %></p>
+                                <span class="offer-validity"><%# FormatOfferValidity(Eval("ValidUntil")) %></span>
+                            </div>
+                            <div class="offer-discount">
+                                <div class="discount-percent"><%# FormatOfferDiscount(Eval("DiscountPercent"), Eval("MaxDiscountAmount")) %></div>
+                                <div class="discount-label">OFF</div>
+                            </div>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
             </div>
-        </div>
+        </asp:Panel>
 
         <!-- Footer -->
         <footer class="footer">

@@ -23,12 +23,12 @@
                 <div class="form-row">
                     <div class="form-col form-group">
                         <label class="form-label">First Name <span class="required">*</span></label>
-                        <asp:TextBox ID="txtFirstName" runat="server" CssClass="form-control" Text="Arjun"></asp:TextBox>
+                        <asp:TextBox ID="txtFirstName" runat="server" CssClass="form-control" placeholder="Enter first name"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvFirstName" runat="server" ControlToValidate="txtFirstName" ErrorMessage="First name is required" CssClass="val-error" Display="Dynamic" />
                     </div>
                     <div class="form-col form-group">
                         <label class="form-label">Last Name <span class="required">*</span></label>
-                        <asp:TextBox ID="txtLastName" runat="server" CssClass="form-control" Text="Kothivar"></asp:TextBox>
+                        <asp:TextBox ID="txtLastName" runat="server" CssClass="form-control" placeholder="Enter last name"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvLastName" runat="server" ControlToValidate="txtLastName" ErrorMessage="Last name is required" CssClass="val-error" Display="Dynamic" />
                     </div>
                 </div>
@@ -36,13 +36,13 @@
                 <div class="form-row">
                     <div class="form-col form-group">
                         <label class="form-label">Email Address <span class="required">*</span></label>
-                        <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" Text="akothivar063@rku.ac.in"></asp:TextBox>
+                        <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="Enter email address"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required" CssClass="val-error" Display="Dynamic" />
                         <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" ErrorMessage="Valid email required" CssClass="val-error" Display="Dynamic" />
                     </div>
                     <div class="form-col form-group">
                         <label class="form-label">Phone Number <span class="required">*</span></label>
-                        <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control" Text="+91 9328206703"></asp:TextBox>
+                        <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control" placeholder="Enter phone number"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvPhone" runat="server" ControlToValidate="txtPhone" ErrorMessage="Phone number is required" CssClass="val-error" Display="Dynamic" />
                     </div>
                 </div>
@@ -59,7 +59,7 @@
                     </div>
                     <div class="form-col form-group">
                         <label class="form-label">ID Number <span class="required">*</span></label>
-                        <asp:TextBox ID="txtIdNumber" runat="server" CssClass="form-control" placeholder="Enter ID number" Text="XXXX-XXXX-4589"></asp:TextBox>
+                        <asp:TextBox ID="txtIdNumber" runat="server" CssClass="form-control" placeholder="Enter ID number"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvIdNumber" runat="server" ControlToValidate="txtIdNumber" ErrorMessage="ID number is required" CssClass="val-error" Display="Dynamic" />
                     </div>
                 </div>

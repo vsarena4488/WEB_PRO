@@ -7,9 +7,22 @@ public partial class User_Payment : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["UserId"] == null)
+        {
+            Response.Redirect("~/Public/Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
+        }
+
         if (!IsPostBack)
         {
             int bookingId = GetBookingId();
+            if (bookingId <= 0)
+            {
+                Response.Redirect("~/User/BrowseTours.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
+                return;
+            }
             hfBookingId.Value = bookingId.ToString();
             LoadBookingDetails(bookingId);
         }
@@ -31,10 +44,12 @@ public partial class User_Payment : System.Web.UI.Page
                 return id;
         }
 
-        // Fallback: load the user's latest booking from database
+        if (Session["UserId"] == null) return 0;
+
+        // Fallback: load the logged-in user's latest booking from database
         try
         {
-            int userId = Session["UserId"] != null ? Convert.ToInt32(Session["UserId"]) : 1;
+            int userId = Convert.ToInt32(Session["UserId"]);
             string query = "SELECT TOP 1 BookingId FROM [dbo].[Bookings] WHERE UserId = @UserId ORDER BY BookingId DESC";
             SqlParameter[] p = { new SqlParameter("@UserId", SqlDbType.Int) { Value = userId } };
             object result = DbHelper.ExecuteScalar(query, p);
@@ -47,7 +62,7 @@ public partial class User_Payment : System.Web.UI.Page
         {
         }
 
-        return 1;
+        return 0;
     }
 
     private void LoadBookingDetails(int bookingId)

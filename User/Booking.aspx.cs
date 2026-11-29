@@ -7,6 +7,13 @@ public partial class User_Booking : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["UserId"] == null)
+        {
+            Response.Redirect("~/Public/Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
+        }
+
         if (!IsPostBack)
         {
             // 1. Determine Tour ID from QueryString or default to 1
@@ -143,7 +150,13 @@ public partial class User_Booking : System.Web.UI.Page
         {
             try
             {
-                int userId = Session["UserId"] != null ? Convert.ToInt32(Session["UserId"]) : 1;
+                if (Session["UserId"] == null)
+                {
+                    Response.Redirect("~/Public/Login.aspx", false);
+                    Context.ApplicationInstance.CompleteRequest();
+                    return;
+                }
+                int userId = Convert.ToInt32(Session["UserId"]);
                 int tourId = 1;
                 int.TryParse(hfTourId.Value, out tourId);
 
